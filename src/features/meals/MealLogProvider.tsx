@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-import { createSeedMeals, MOCK_TARGETS } from '@/data/mockData';
+import { createSeedMeals } from '@/data/mockData';
 import { useAccount } from '@/features/account/AccountProvider';
+import { useGoalSettings } from '@/features/goals/GoalSettingsProvider';
 import { env } from '@/lib/env';
 import { createId } from '@/lib/id';
 import { deviceStorage } from '@/lib/storage';
@@ -13,6 +14,8 @@ interface MealLogContextValue {
   /** True while meals are loading from the device or the account. */
   isLoading: boolean;
   targets: DailyTargets;
+  /** Every logged meal, newest first. */
+  allMeals: MealEntry[];
   todayMeals: MealEntry[];
   todayTotals: Macros;
   /** The voice-parsed meal waiting for confirmation on the macro card. */
@@ -37,11 +40,11 @@ function warnSyncFailure(action: string) {
 export function MealLogProvider({ children }: { children: ReactNode }) {
   const { dataStore } = useAccount();
   const [meals, setMeals] = useState<MealEntry[]>([]);
-  const [targets, setTargets] = useState<DailyTargets>(MOCK_TARGETS);
   /** The store whose data is currently in state; differs from `dataStore` while loading. */
   const [loadedStore, setLoadedStore] = useState<UserDataStore | null>(null);
   const isLoading = loadedStore !== dataStore;
   const [pendingDraft, setPendingDraft] = useState<MealDraft | null>(null);
+  const { settings } = useGoalSettings();
 
   useEffect(() => {
     let cancelled = false;
@@ -51,10 +54,9 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
         deviceStorage.setItem(DEMO_SEEDED_KEY, '1');
         await Promise.all(createSeedMeals().map((meal) => dataStore.saveMeal(meal)));
       }
-      const [loadedMeals, settings] = await Promise.all([dataStore.loadMeals(), dataStore.loadSettings()]);
+      const loadedMeals = await dataStore.loadMeals();
       if (!cancelled) {
         setMeals(loadedMeals);
-        setTargets(settings?.targets ?? MOCK_TARGETS);
       }
     };
     load()
@@ -76,7 +78,7 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
       macros: { ...draft.macros },
       source,
       loggedAt: new Date().toISOString(),
-      transcript: draft.transcript,
+      ...(draft.transcript ? { transcript: draft.transcript } : {}),
     };
     setMeals((current) => [...current, entry]);
     dataStore.saveMeal(entry).catch(warnSyncFailure('save meal'));
@@ -93,12 +95,12 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<MealLogContextValue>(() => {
     const now = new Date();
-    const todayMeals = meals
-      .filter((meal) => isSameDay(new Date(meal.loggedAt), now))
-      .sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+    const allMeals = [...meals].sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+    const todayMeals = allMeals.filter((meal) => isSameDay(new Date(meal.loggedAt), now));
     return {
       isLoading,
-      targets,
+      targets: settings.targets,
+      allMeals,
       todayMeals,
       todayTotals: sumMacros(todayMeals),
       pendingDraft,
@@ -106,7 +108,7 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
       addMeal,
       removeMeal,
     };
-  }, [meals, targets, isLoading, pendingDraft, addMeal, removeMeal]);
+  }, [meals, isLoading, pendingDraft, addMeal, removeMeal, settings.targets]);
 
   return <MealLogContext.Provider value={value}>{children}</MealLogContext.Provider>;
 }

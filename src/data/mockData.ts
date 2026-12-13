@@ -1,6 +1,12 @@
-import type { DailyTargets, MealDraft, MealEntry } from '@/types/macros';
+import type { GoalSettings } from '@/types/goals';
+import type { MealDraft, MealEntry } from '@/types/macros';
+import type { SavedMeal } from '@/types/staples';
 
-export const MOCK_TARGETS: DailyTargets = { calories: 2200, protein: 160 };
+export const MOCK_GOAL_SETTINGS: GoalSettings = {
+  goal: 'maintain',
+  weightKg: 80,
+  targets: { calories: 2200, protein: 160, carbs: 230, fat: 70 },
+};
 
 function todayAt(hour: number, minute: number): string {
   const date = new Date();
@@ -52,3 +58,44 @@ export const MOCK_PARSED_MEALS: readonly MealDraft[] = [
     transcript: 'A turkey sandwich on sourdough with cheese',
   },
 ];
+
+export function createSeedStaples(): SavedMeal[] {
+  const createdAt = new Date().toISOString();
+  return [
+    {
+      id: 'staple-shake',
+      name: 'Whey shake with water',
+      macros: { calories: 120, protein: 24, carbs: 3, fat: 2 },
+      isFavourite: true,
+      createdAt,
+    },
+    {
+      id: 'staple-oats',
+      name: 'Overnight oats with whey',
+      macros: { calories: 450, protein: 35, carbs: 55, fat: 10 },
+      isFavourite: true,
+      createdAt,
+    },
+    {
+      id: 'staple-chicken',
+      name: 'Chicken breast, rice and broccoli',
+      macros: { calories: 600, protein: 50, carbs: 65, fat: 12 },
+      isFavourite: false,
+      createdAt,
+    },
+    {
+      id: 'staple-skyr',
+      name: 'Skyr with honey',
+      macros: { calories: 220, protein: 22, carbs: 28, fat: 1 },
+      isFavourite: false,
+      createdAt,
+    },
+    {
+      id: 'staple-pasta',
+      name: 'Pasta with tuna and tomato',
+      macros: { calories: 650, protein: 38, carbs: 90, fat: 14 },
+      isFavourite: false,
+      createdAt,
+    },
+  ];
+}

@@ -123,6 +123,7 @@ interface StapleRow {
   protein: number;
   carbs: number;
   fat: number;
+  is_favourite: boolean;
   created_at: string;
 }
 
@@ -150,7 +151,14 @@ function rowToMeal(row: MealRow): MealEntry {
 }
 
 function stapleToRow(userId: string, staple: Staple): StapleRow {
-  return { id: staple.id, user_id: userId, name: staple.name, ...staple.macros, created_at: staple.createdAt };
+  return {
+    id: staple.id,
+    user_id: userId,
+    name: staple.name,
+    ...staple.macros,
+    is_favourite: staple.isFavourite,
+    created_at: staple.createdAt,
+  };
 }
 
 function rowToStaple(row: StapleRow): Staple {
@@ -158,6 +166,7 @@ function rowToStaple(row: StapleRow): Staple {
     id: row.id,
     name: row.name,
     macros: { calories: row.calories, protein: row.protein, carbs: row.carbs, fat: row.fat },
+    isFavourite: row.is_favourite,
     createdAt: row.created_at,
   };
 }
@@ -203,7 +212,7 @@ export function createSupabaseDataStore(supabase: SupabaseClient, userId: string
       const { data } = check(
         await supabase
           .from('staples')
-          .select('id, user_id, name, calories, protein, carbs, fat, created_at')
+          .select('id, user_id, name, calories, protein, carbs, fat, is_favourite, created_at')
           .order('created_at', { ascending: true })
           .returns<StapleRow[]>(),
       );

@@ -25,6 +25,7 @@ create table public.staples (
   protein integer not null check (protein >= 0),
   carbs integer not null check (carbs >= 0),
   fat integer not null check (fat >= 0),
+  is_favourite boolean not null default false,
   created_at timestamptz not null default now(),
   primary key (user_id, id)
 );
