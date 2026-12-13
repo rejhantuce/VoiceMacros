@@ -1,5 +1,6 @@
 import { Pressable, Text, TextInput, View } from 'react-native';
 
+import { RecordingPlayback } from '@/components/RecordingPlayback';
 import { MacroField } from '@/components/MacroField';
 import type { MacroKey, MealDraft } from '@/types/macros';
 
@@ -23,6 +24,7 @@ export function MacroConfirmCard({ draft, onChange, onSave, onDiscard }: MacroCo
           <Text className="text-xs font-sans-semibold text-accent-700">
             Sample meal. Your voice isn&apos;t processed yet: connect Supabase to log what you actually said.
           </Text>
+          <RecordingPlayback audioUri={draft.audioUri ?? null} />
         </View>
       ) : null}
       <Text className="text-xs font-sans-semibold uppercase tracking-wide text-muted">
