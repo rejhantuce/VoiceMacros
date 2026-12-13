@@ -38,6 +38,9 @@ is true and the app must run fully offline with local mock data:
 
 - Voice parsing goes through the `MealParser` interface (`src/services/mealParser.ts`). The mock
   parser returns realistic fake macros; the Supabase parser is swapped in only when env is set.
+- Accounts go through `AuthService` (`src/services/authService.ts`). User data (meals, staples, settings)
+  goes through `UserDataStore` via `useAccount().dataStore`, never straight to Supabase from features,
+  so it syncs to the account when signed in. Setup steps: `docs/accounts-setup.md`.
 - Never block UI work on external accounts. New services get an interface + mock implementation first.
 
 ## Build order

@@ -32,7 +32,9 @@
         {
           "microphonePermission": "VoiceMacros uses the microphone so you can log meals by voice."
         }
-      ]
+      ],
+      "expo-sqlite",
+      "expo-web-browser"
     ],
     "scheme": "voicemacros",
     "experiments": {
