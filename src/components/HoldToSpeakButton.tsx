@@ -51,14 +51,14 @@ export function HoldToSpeakButton({ status, elapsedMs, message, onPressIn, onPre
   return (
     <View className="items-center">
       <View className="h-28 w-28 items-center justify-center">
-        <Animated.View style={haloStyle} className="absolute h-24 w-24 rounded-full bg-protein" />
+        <Animated.View style={haloStyle} className="absolute h-24 w-24 rounded-full bg-accent-500" />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Hold to log a meal by voice"
           disabled={status === 'processing'}
           onPressIn={onPressIn}
           onPressOut={onPressOut}
-          className={`h-20 w-20 items-center justify-center rounded-full ${isRecording ? 'bg-ink' : 'bg-protein'}`}
+          className={`h-20 w-20 items-center justify-center rounded-full ${isRecording ? 'bg-accent-500' : 'bg-brand-600'}`}
         >
           {status === 'processing' ? (
             <ActivityIndicator color="#FFFFFF" />
@@ -67,8 +67,8 @@ export function HoldToSpeakButton({ status, elapsedMs, message, onPressIn, onPre
           )}
         </Pressable>
       </View>
-      <Text className="mt-1 text-sm font-medium text-ink">{hintFor(status, elapsedMs)}</Text>
-      {message ? <Text className="mt-1 text-xs text-muted">{message}</Text> : null}
+      <Text className="mt-1 text-sm font-sans-medium text-ink">{hintFor(status, elapsedMs)}</Text>
+      {message ? <Text className="font-sans mt-1 text-xs text-muted">{message}</Text> : null}
     </View>
   );
 }

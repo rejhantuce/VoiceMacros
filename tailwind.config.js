@@ -1,18 +1,20 @@
+const { colors, fonts } = require('./src/theme/palette');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class', // app is light-only; 'class' stops NativeWind web throwing on colour-scheme changes
   content: ['./src/**/*.{ts,tsx}'],
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
-      colors: {
-        ink: '#0F172A',
-        muted: '#64748B',
-        surface: '#FFFFFF',
-        canvas: '#F5F6F8',
-        protein: '#6D5EF5',
-        calories: '#F97316',
-        carbs: '#0EA5E9',
-        fat: '#EAB308',
+      colors,
+      // Use these instead of font-medium / font-bold: each weight is its own family on native.
+      fontFamily: {
+        sans: [fonts.regular],
+        'sans-medium': [fonts.medium],
+        'sans-semibold': [fonts.semibold],
+        'sans-bold': [fonts.bold],
+        'sans-extrabold': [fonts.extrabold],
       },
     },
   },

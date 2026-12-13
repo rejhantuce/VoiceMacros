@@ -17,14 +17,14 @@ export function MacroConfirmCard({ draft, onChange, onSave, onDiscard }: MacroCo
   const canSave = draft.name.trim().length > 0;
 
   return (
-    <View className="rounded-3xl bg-surface p-5">
-      <Text className="text-xs font-semibold uppercase tracking-wide text-muted">You said</Text>
-      <Text className="mt-1 text-sm italic text-ink">“{draft.transcript}”</Text>
+    <View className="rounded-3xl border border-line bg-surface p-5">
+      <Text className="text-xs font-sans-semibold uppercase tracking-wide text-muted">You said</Text>
+      <Text className="font-sans mt-1 text-sm italic text-ink">“{draft.transcript}”</Text>
 
-      <Text className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">Meal</Text>
+      <Text className="mt-5 text-xs font-sans-semibold uppercase tracking-wide text-muted">Meal</Text>
       <TextInput
         accessibilityLabel="Meal name"
-        className="mt-1 rounded-2xl bg-canvas px-3 py-3 text-base font-semibold text-ink"
+        className="mt-1 rounded-2xl bg-canvas px-3 py-3 text-base font-sans-semibold text-ink"
         value={draft.name}
         onChangeText={(name) => onChange({ ...draft, name })}
       />
@@ -44,12 +44,12 @@ export function MacroConfirmCard({ draft, onChange, onSave, onDiscard }: MacroCo
         accessibilityRole="button"
         disabled={!canSave}
         onPress={onSave}
-        className={`mt-6 items-center rounded-2xl py-4 ${canSave ? 'bg-protein active:opacity-80' : 'bg-slate-300'}`}
+        className={`mt-6 items-center rounded-2xl py-4 ${canSave ? 'bg-brand-600 active:opacity-80' : 'bg-line'}`}
       >
-        <Text className="text-base font-bold text-white">Save to today</Text>
+        <Text className="text-base font-sans-bold text-white">Save to today</Text>
       </Pressable>
       <Pressable accessibilityRole="button" onPress={onDiscard} className="mt-2 items-center py-3 active:opacity-60">
-        <Text className="text-sm font-medium text-muted">Discard</Text>
+        <Text className="text-sm font-sans-medium text-muted">Discard</Text>
       </Pressable>
     </View>
   );
