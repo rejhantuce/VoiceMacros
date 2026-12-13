@@ -62,13 +62,12 @@ function RootStack() {
         <Stack.Screen name="favourites" />
         <Stack.Screen name="efficient-meals" />
         <Stack.Screen name="goals" />
+        <Stack.Screen name="account" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="auth/callback" />
       </Stack.Protected>
       <Stack.Protected guard={!isComplete}>
         <Stack.Screen name="onboarding" />
       </Stack.Protected>
-      {/* Reachable before and after onboarding: sign in to restore an existing account. */}
-      <Stack.Screen name="account" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="auth/callback" />
     </Stack>
   );
 }
