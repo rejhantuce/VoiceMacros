@@ -29,7 +29,5 @@ export interface MealDraft {
   transcript: string;
 }
 
-export interface DailyTargets {
-  calories: number;
-  protein: number;
-}
+/** Daily targets. Same units as Macros. */
+export type DailyTargets = Macros;

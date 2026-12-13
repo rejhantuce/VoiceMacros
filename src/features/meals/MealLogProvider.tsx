@@ -1,12 +1,15 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
-import { createSeedMeals, MOCK_TARGETS } from '@/data/mockData';
+import { createSeedMeals } from '@/data/mockData';
+import { useGoalSettings } from '@/features/goals/GoalSettingsProvider';
 import { createId } from '@/lib/id';
 import { isSameDay, sumMacros } from '@/lib/macros';
 import type { DailyTargets, Macros, MealDraft, MealEntry, MealSource } from '@/types/macros';
 
 interface MealLogContextValue {
   targets: DailyTargets;
+  /** Every logged meal, newest first. */
+  allMeals: MealEntry[];
   todayMeals: MealEntry[];
   todayTotals: Macros;
   /** The voice-parsed meal waiting for confirmation on the macro card. */
@@ -22,6 +25,7 @@ const MealLogContext = createContext<MealLogContextValue | null>(null);
 export function MealLogProvider({ children }: { children: ReactNode }) {
   const [meals, setMeals] = useState<MealEntry[]>(createSeedMeals);
   const [pendingDraft, setPendingDraft] = useState<MealDraft | null>(null);
+  const { settings } = useGoalSettings();
 
   const addMeal = useCallback((draft: MealDraft, source: MealSource): MealEntry => {
     const entry: MealEntry = {
@@ -30,7 +34,7 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
       macros: { ...draft.macros },
       source,
       loggedAt: new Date().toISOString(),
-      transcript: draft.transcript,
+      ...(draft.transcript ? { transcript: draft.transcript } : {}),
     };
     setMeals((current) => [...current, entry]);
     return entry;
@@ -42,11 +46,11 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<MealLogContextValue>(() => {
     const now = new Date();
-    const todayMeals = meals
-      .filter((meal) => isSameDay(new Date(meal.loggedAt), now))
-      .sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+    const allMeals = [...meals].sort((a, b) => b.loggedAt.localeCompare(a.loggedAt));
+    const todayMeals = allMeals.filter((meal) => isSameDay(new Date(meal.loggedAt), now));
     return {
-      targets: MOCK_TARGETS,
+      targets: settings.targets,
+      allMeals,
       todayMeals,
       todayTotals: sumMacros(todayMeals),
       pendingDraft,
@@ -54,7 +58,7 @@ export function MealLogProvider({ children }: { children: ReactNode }) {
       addMeal,
       removeMeal,
     };
-  }, [meals, pendingDraft, addMeal, removeMeal]);
+  }, [meals, pendingDraft, addMeal, removeMeal, settings.targets]);
 
   return <MealLogContext.Provider value={value}>{children}</MealLogContext.Provider>;
 }

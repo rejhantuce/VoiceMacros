@@ -1,13 +1,17 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Alert, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DailyRingsCard } from '@/components/DailyRingsCard';
 import { HoldToSpeakButton } from '@/components/HoldToSpeakButton';
 import { MealHistoryList } from '@/components/MealHistoryList';
+import { MenuButton } from '@/components/MenuButton';
+import { SideMenu } from '@/components/SideMenu';
 import { useMealLog } from '@/features/meals/MealLogProvider';
+import { MENU_SECTIONS, type MenuItem } from '@/features/menu/menuItems';
+import { useStaples } from '@/features/staples/StaplesProvider';
 import { useHoldToSpeak } from '@/features/voice/useHoldToSpeak';
 import { env } from '@/lib/env';
 import type { MealDraft, MealEntry } from '@/types/macros';
@@ -20,6 +24,15 @@ function haptic(style: Haptics.ImpactFeedbackStyle) {
 
 export default function TodayScreen() {
   const { targets, todayMeals, todayTotals, setPendingDraft, removeMeal } = useMealLog();
+  const { saveStaple, isSaved } = useStaples();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleMenuSelect = useCallback((item: MenuItem) => {
+    setMenuOpen(false);
+    if (item.key !== 'today') {
+      router.push(item.href);
+    }
+  }, []);
 
   const handleDraft = useCallback(
     (draft: MealDraft) => {
@@ -33,12 +46,16 @@ export default function TodayScreen() {
 
   const handleLongPressMeal = useCallback(
     (meal: MealEntry) => {
-      Alert.alert('Remove meal?', meal.name, [
+      const saved = isSaved(meal.name);
+      Alert.alert(meal.name, saved ? 'Already in your saved meals.' : undefined, [
+        ...(saved
+          ? []
+          : [{ text: 'Save as staple', onPress: () => void saveStaple(meal.name, meal.macros) }]),
+        { text: 'Remove from today', style: 'destructive', onPress: () => removeMeal(meal.id) },
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Remove', style: 'destructive', onPress: () => removeMeal(meal.id) },
       ]);
     },
-    [removeMeal],
+    [removeMeal, saveStaple, isSaved],
   );
 
   const today = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
@@ -46,10 +63,13 @@ export default function TodayScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
       <ScrollView className="flex-1" contentContainerClassName="px-5 pb-8 pt-4">
-        <View className="mb-5 flex-row items-end justify-between">
-          <View>
-            <Text className="text-sm font-medium text-muted">{today}</Text>
-            <Text className="text-3xl font-bold text-ink">Today</Text>
+        <View className="mb-5 flex-row items-center justify-between">
+          <View className="flex-row items-center gap-3">
+            <MenuButton onPress={() => setMenuOpen(true)} />
+            <View>
+              <Text className="text-sm font-medium text-muted">{today}</Text>
+              <Text className="text-3xl font-bold text-ink">Today</Text>
+            </View>
           </View>
           {env.isMockMode ? (
             <View className="rounded-full bg-amber-100 px-3 py-1">
@@ -80,6 +100,14 @@ export default function TodayScreen() {
           }}
         />
       </View>
+
+      <SideMenu
+        visible={menuOpen}
+        sections={MENU_SECTIONS}
+        activeKey="today"
+        onSelect={handleMenuSelect}
+        onClose={() => setMenuOpen(false)}
+      />
     </SafeAreaView>
   );
 }
