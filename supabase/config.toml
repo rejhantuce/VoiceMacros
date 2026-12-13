@@ -1,0 +1,7 @@
+# Minimal Supabase CLI config. Run `npx supabase link --project-ref <ref>` once, then deploy with
+# `npx supabase functions deploy parse-meal`.
+project_id = "voicemacros"
+
+[functions.parse-meal]
+# The platform rejects calls without a valid project key (publishable/anon) or user JWT.
+verify_jwt = true
