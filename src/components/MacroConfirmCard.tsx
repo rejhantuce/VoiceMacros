@@ -18,8 +18,20 @@ export function MacroConfirmCard({ draft, onChange, onSave, onDiscard }: MacroCo
 
   return (
     <View className="rounded-3xl border border-line bg-surface p-5">
-      <Text className="text-xs font-sans-semibold uppercase tracking-wide text-muted">You said</Text>
-      <Text className="font-sans mt-1 text-sm italic text-ink">“{draft.transcript}”</Text>
+      {draft.isSample ? (
+        <View className="mb-4 rounded-2xl bg-accent-50 px-3 py-2">
+          <Text className="text-xs font-sans-semibold text-accent-700">
+            Sample meal. Your voice isn&apos;t processed yet: connect Supabase to log what you actually said.
+          </Text>
+        </View>
+      ) : null}
+      <Text className="text-xs font-sans-semibold uppercase tracking-wide text-muted">
+        {draft.isSample ? 'Sample transcript' : 'We heard'}
+      </Text>
+      <Text className="font-sans mt-1 text-base italic text-ink">“{draft.transcript}”</Text>
+      {draft.isSample ? null : (
+        <Text className="font-sans mt-1 text-xs text-muted">Heard something wrong? Discard and say it again.</Text>
+      )}
 
       <Text className="mt-5 text-xs font-sans-semibold uppercase tracking-wide text-muted">Meal</Text>
       <TextInput

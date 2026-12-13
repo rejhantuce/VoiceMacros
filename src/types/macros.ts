@@ -26,7 +26,10 @@ export interface MealEntry {
 export interface MealDraft {
   name: string;
   macros: Macros;
+  /** What the speech-to-text step heard. Shown on the card so the user can spot mishearings. */
   transcript: string;
+  /** True when the draft is canned mock data, not derived from the user's speech. */
+  isSample?: boolean;
 }
 
 /** Daily targets. Same units as Macros. */
