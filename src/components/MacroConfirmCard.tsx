@@ -1,0 +1,56 @@
+import { Pressable, Text, TextInput, View } from 'react-native';
+
+import { MacroField } from '@/components/MacroField';
+import type { MacroKey, MealDraft } from '@/types/macros';
+
+interface MacroConfirmCardProps {
+  draft: MealDraft;
+  onChange: (draft: MealDraft) => void;
+  onSave: () => void;
+  onDiscard: () => void;
+}
+
+export function MacroConfirmCard({ draft, onChange, onSave, onDiscard }: MacroConfirmCardProps) {
+  const setMacro = (key: MacroKey) => (value: number) =>
+    onChange({ ...draft, macros: { ...draft.macros, [key]: value } });
+
+  const canSave = draft.name.trim().length > 0;
+
+  return (
+    <View className="rounded-3xl bg-surface p-5">
+      <Text className="text-xs font-semibold uppercase tracking-wide text-muted">You said</Text>
+      <Text className="mt-1 text-sm italic text-ink">“{draft.transcript}”</Text>
+
+      <Text className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">Meal</Text>
+      <TextInput
+        accessibilityLabel="Meal name"
+        className="mt-1 rounded-2xl bg-canvas px-3 py-3 text-base font-semibold text-ink"
+        value={draft.name}
+        onChangeText={(name) => onChange({ ...draft, name })}
+      />
+
+      <View className="mt-4 gap-3">
+        <View className="flex-row gap-3">
+          <MacroField label="Protein" unit="g" value={draft.macros.protein} accentClassName="bg-protein" onChange={setMacro('protein')} />
+          <MacroField label="Calories" unit="kcal" value={draft.macros.calories} accentClassName="bg-calories" onChange={setMacro('calories')} />
+        </View>
+        <View className="flex-row gap-3">
+          <MacroField label="Carbs" unit="g" value={draft.macros.carbs} accentClassName="bg-carbs" onChange={setMacro('carbs')} />
+          <MacroField label="Fat" unit="g" value={draft.macros.fat} accentClassName="bg-fat" onChange={setMacro('fat')} />
+        </View>
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        disabled={!canSave}
+        onPress={onSave}
+        className={`mt-6 items-center rounded-2xl py-4 ${canSave ? 'bg-protein active:opacity-80' : 'bg-slate-300'}`}
+      >
+        <Text className="text-base font-bold text-white">Save to today</Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" onPress={onDiscard} className="mt-2 items-center py-3 active:opacity-60">
+        <Text className="text-sm font-medium text-muted">Discard</Text>
+      </Pressable>
+    </View>
+  );
+}
