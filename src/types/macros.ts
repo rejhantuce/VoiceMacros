@@ -30,6 +30,8 @@ export interface MealDraft {
   transcript: string;
   /** True when the draft is canned mock data, not derived from the user's speech. */
   isSample?: boolean;
+  /** Local file of the recording, kept so mock mode can play it back as a mic check. */
+  audioUri?: string | null;
 }
 
 /** Daily targets. Same units as Macros. */

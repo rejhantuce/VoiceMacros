@@ -80,7 +80,7 @@ export function useHoldToSpeak({ onDraft }: UseHoldToSpeakOptions): UseHoldToSpe
     setStatus('processing');
     try {
       const draft = await mealParser.parseRecording(audioUri);
-      onDraft(draft);
+      onDraft({ ...draft, audioUri });
       setMessage(null);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Could not understand that meal');
