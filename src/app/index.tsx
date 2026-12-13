@@ -48,12 +48,12 @@ export default function TodayScreen() {
       <ScrollView className="flex-1" contentContainerClassName="px-5 pb-8 pt-4">
         <View className="mb-5 flex-row items-end justify-between">
           <View>
-            <Text className="text-sm font-medium text-muted">{today}</Text>
-            <Text className="text-3xl font-bold text-ink">Today</Text>
+            <Text className="text-sm font-sans-medium text-muted">{today}</Text>
+            <Text className="text-3xl font-sans-extrabold text-ink">Today</Text>
           </View>
           {env.isMockMode ? (
-            <View className="rounded-full bg-amber-100 px-3 py-1">
-              <Text className="text-xs font-semibold text-amber-800">Mock data</Text>
+            <View className="rounded-full bg-accent-50 px-3 py-1">
+              <Text className="text-xs font-sans-semibold text-accent-700">Mock data</Text>
             </View>
           ) : null}
         </View>
@@ -65,7 +65,7 @@ export default function TodayScreen() {
         </View>
       </ScrollView>
 
-      <View className="border-t border-slate-200 bg-canvas pb-2 pt-3">
+      <View className="border-t border-line bg-canvas pb-2 pt-3">
         <HoldToSpeakButton
           status={voice.status}
           elapsedMs={voice.elapsedMs}

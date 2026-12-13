@@ -2,10 +2,8 @@ import { View } from 'react-native';
 
 import { MacroChip } from '@/components/MacroChip';
 import { MacroRing } from '@/components/MacroRing';
+import { colors } from '@/theme/palette';
 import type { DailyTargets, Macros } from '@/types/macros';
-
-const PROTEIN_COLOR = '#6D5EF5';
-const CALORIES_COLOR = '#F97316';
 
 interface DailyRingsCardProps {
   totals: Macros;
@@ -14,10 +12,10 @@ interface DailyRingsCardProps {
 
 export function DailyRingsCard({ totals, targets }: DailyRingsCardProps) {
   return (
-    <View className="rounded-3xl bg-surface p-5 shadow-sm">
+    <View className="rounded-3xl border border-line bg-surface p-5">
       <View className="flex-row justify-around">
-        <MacroRing label="Protein" value={totals.protein} target={targets.protein} unit="g" color={PROTEIN_COLOR} />
-        <MacroRing label="Calories" value={totals.calories} target={targets.calories} unit="kcal" color={CALORIES_COLOR} />
+        <MacroRing label="Protein" value={totals.protein} target={targets.protein} unit="g" color={colors.protein} />
+        <MacroRing label="Calories" value={totals.calories} target={targets.calories} unit="kcal" color={colors.calories} />
       </View>
       <View className="mt-5 flex-row justify-center gap-2">
         <MacroChip label="Carbs" grams={totals.carbs} dotClassName="bg-carbs" />

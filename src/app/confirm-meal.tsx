@@ -20,8 +20,8 @@ export default function ConfirmMealScreen() {
     <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerClassName="px-5 pb-8 pt-4" keyboardShouldPersistTaps="handled">
-          <Text className="mb-1 text-2xl font-bold text-ink">Check your macros</Text>
-          <Text className="mb-5 text-sm text-muted">Tap any number to fix it before saving.</Text>
+          <Text className="mb-1 text-2xl font-sans-bold text-ink">Check your macros</Text>
+          <Text className="font-sans mb-5 text-sm text-muted">Tap any number to fix it before saving.</Text>
           {draft ? (
             <MacroConfirmCard
               draft={draft}
@@ -34,7 +34,7 @@ export default function ConfirmMealScreen() {
             />
           ) : (
             <View className="rounded-3xl bg-surface p-5">
-              <Text className="text-sm text-muted">No meal to confirm. Go back and hold the mic to log one.</Text>
+              <Text className="font-sans text-sm text-muted">No meal to confirm. Go back and hold the mic to log one.</Text>
             </View>
           )}
         </ScrollView>

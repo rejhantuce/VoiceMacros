@@ -51,7 +51,15 @@ is true and the app must run fully offline with local mock data:
 ## Code standards
 
 - TypeScript `strict`. No `any`, no `@ts-ignore`. Shared domain types live in `src/types/`.
-- Styling with NativeWind `className` only. Theme colors in `tailwind.config.js` (`protein`, `calories`, `carbs`, `fat`, `ink`, `muted`, `canvas`, `surface`).
+- Styling with NativeWind `className` only. Design tokens live in `src/theme/palette.js` (read by
+  `tailwind.config.js`; import `colors` from `@/theme/palette` when a raw hex is needed, e.g. SVG).
+  Never hardcode hex values or use stock Tailwind colors (`slate-*`, `amber-*`).
+  - Colors: green brand scale `brand-50..900` (buttons/CTAs use `bg-brand-600`), ONE contrast accent
+    `accent-*` (coral; calories, recording state, highlights only), plus `ink`, `muted`, `line`,
+    `track`, `canvas`, `surface`, and macros `protein`, `calories`, `carbs`, `fat`.
+  - Font: Plus Jakarta Sans, loaded in `src/app/_layout.tsx`. Every `Text`/`TextInput` needs a font
+    class: `font-sans`, `font-sans-medium`, `font-sans-semibold`, `font-sans-bold`, `font-sans-extrabold`.
+    Do not use `font-medium`/`font-bold` etc. (custom weights are separate families on native).
 - Modular: one component per file in `src/components/`, feature logic and hooks in `src/features/<feature>/`,
   side-effecting services in `src/services/`, routes only in `src/app/` (screens stay thin).
 - Macro numbers are integers in grams (calories in kcal). Calories shown to users are whatever the
