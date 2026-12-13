@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AccountProvider } from '@/features/account/AccountProvider';
 import { MealLogProvider } from '@/features/meals/MealLogProvider';
 import { appFontAssets } from '@/theme/fonts';
 import { colors } from '@/theme/palette';
@@ -29,13 +30,17 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <MealLogProvider>
-        <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas } }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="confirm-meal" options={{ presentation: 'modal' }} />
-        </Stack>
-      </MealLogProvider>
+      <AccountProvider>
+        <MealLogProvider>
+          <StatusBar style="dark" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas } }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="confirm-meal" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="account" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="auth/callback" />
+          </Stack>
+        </MealLogProvider>
+      </AccountProvider>
     </SafeAreaProvider>
   );
 }

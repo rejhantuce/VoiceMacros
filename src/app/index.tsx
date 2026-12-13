@@ -4,9 +4,11 @@ import { useCallback } from 'react';
 import { Alert, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AccountBadge } from '@/components/AccountBadge';
 import { DailyRingsCard } from '@/components/DailyRingsCard';
 import { HoldToSpeakButton } from '@/components/HoldToSpeakButton';
 import { MealHistoryList } from '@/components/MealHistoryList';
+import { useAccount } from '@/features/account/AccountProvider';
 import { useMealLog } from '@/features/meals/MealLogProvider';
 import { useHoldToSpeak } from '@/features/voice/useHoldToSpeak';
 import { env } from '@/lib/env';
@@ -20,6 +22,7 @@ function haptic(style: Haptics.ImpactFeedbackStyle) {
 
 export default function TodayScreen() {
   const { targets, todayMeals, todayTotals, setPendingDraft, removeMeal } = useMealLog();
+  const { user } = useAccount();
 
   const handleDraft = useCallback(
     (draft: MealDraft) => {
@@ -51,11 +54,14 @@ export default function TodayScreen() {
             <Text className="text-sm font-sans-medium text-muted">{today}</Text>
             <Text className="text-3xl font-sans-extrabold text-ink">Today</Text>
           </View>
-          {env.isMockMode ? (
-            <View className="rounded-full bg-accent-50 px-3 py-1">
-              <Text className="text-xs font-sans-semibold text-accent-700">Mock data</Text>
-            </View>
-          ) : null}
+          <View className="flex-row items-center gap-2">
+            {env.isMockMode ? (
+              <View className="rounded-full bg-accent-50 px-3 py-1">
+                <Text className="text-xs font-sans-semibold text-accent-700">Mock data</Text>
+              </View>
+            ) : null}
+            <AccountBadge user={user} onPress={() => router.push('/account')} />
+          </View>
         </View>
 
         <DailyRingsCard totals={todayTotals} targets={targets} />
