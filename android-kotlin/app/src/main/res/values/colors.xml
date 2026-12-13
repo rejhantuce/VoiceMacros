@@ -1,0 +1,5 @@
+<resources>
+    <!-- Mirrors ui/theme/Color.kt. Only used before Compose draws (window background, launcher icon). -->
+    <color name="canvas">#FFF3F7F2</color>
+    <color name="brand_600">#FF1F7746</color>
+</resources>

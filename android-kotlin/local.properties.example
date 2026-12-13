@@ -1,0 +1,6 @@
+# Copy these lines into local.properties (gitignored; Android Studio also writes sdk.dir there).
+# Leave the values empty to run the app fully offline with mock data.
+# Only public client keys go here. AI keys (OpenAI etc.) live ONLY in Supabase Edge Function secrets.
+voicemacro.supabaseUrl=
+voicemacro.supabaseAnonKey=
+voicemacro.revenueCatKey=
