@@ -16,7 +16,7 @@ export function TextButton({ label, onPress, disabled = false }: TextButtonProps
       hitSlop={8}
       className="items-center py-3 active:opacity-60"
     >
-      <Text className="text-sm font-semibold text-muted">{label}</Text>
+      <Text className="text-sm font-sans-semibold text-muted">{label}</Text>
     </Pressable>
   );
 }

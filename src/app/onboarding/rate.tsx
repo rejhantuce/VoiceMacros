@@ -24,8 +24,8 @@ export default function OnboardingRateScreen() {
     <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
       <View className="flex-1 items-center justify-center px-8">
         <RatingStars />
-        <Text className="mt-6 text-center text-3xl font-bold leading-tight text-ink">Help VoiceMacros grow</Text>
-        <Text className="mt-3 text-center text-base leading-6 text-muted">
+        <Text className="mt-6 text-center text-3xl font-sans-bold leading-tight text-ink">Help VoiceMacros grow</Text>
+        <Text className="font-sans mt-3 text-center text-base leading-6 text-muted">
           If voice logging sounds useful, a quick rating helps other people find VoiceMacros.
         </Text>
       </View>

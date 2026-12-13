@@ -58,7 +58,7 @@ export function MacroConfirmCard({ draft, onChange, onSave, onDiscard }: MacroCo
         onPress={onSave}
         className={`mt-6 items-center rounded-2xl py-4 ${canSave ? 'bg-brand-600 active:opacity-80' : 'bg-line'}`}
       >
-        <Text className="text-base font-sans-bold text-white">Save to today</Text>
+        <Text className="text-base font-sans-bold text-surface">Save to today</Text>
       </Pressable>
       <Pressable accessibilityRole="button" onPress={onDiscard} className="mt-2 items-center py-3 active:opacity-60">
         <Text className="text-sm font-sans-medium text-muted">Discard</Text>

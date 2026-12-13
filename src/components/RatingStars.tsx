@@ -10,7 +10,7 @@ export function RatingStars({ size = 'lg' }: RatingStarsProps) {
   return (
     <View className="flex-row gap-1" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {Array.from({ length: 5 }, (_, index) => (
-        <Text key={index} className={`${textClass} text-fat`}>
+        <Text key={index} className={`font-sans ${textClass} text-fat`}>
           ★
         </Text>
       ))}

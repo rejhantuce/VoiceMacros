@@ -22,12 +22,12 @@ export function TrialTimeline({ trialDays }: TrialTimelineProps) {
       {steps.map((step, index) => (
         <View key={step.title} className="flex-row">
           <View className="mr-3 items-center">
-            <View className={`h-3 w-3 rounded-full ${index === 0 ? 'bg-protein' : 'bg-slate-300'}`} />
-            {index < steps.length - 1 ? <View className="w-0.5 flex-1 bg-slate-200" /> : null}
+            <View className={`h-3 w-3 rounded-full ${index === 0 ? 'bg-protein' : 'bg-track'}`} />
+            {index < steps.length - 1 ? <View className="w-0.5 flex-1 bg-line" /> : null}
           </View>
           <View className={`flex-1 ${index < steps.length - 1 ? 'pb-4' : ''}`}>
-            <Text className="-mt-1 text-sm font-semibold text-ink">{step.title}</Text>
-            <Text className="text-sm text-muted">{step.body}</Text>
+            <Text className="-mt-1 text-sm font-sans-semibold text-ink">{step.title}</Text>
+            <Text className="font-sans text-sm text-muted">{step.body}</Text>
           </View>
         </View>
       ))}

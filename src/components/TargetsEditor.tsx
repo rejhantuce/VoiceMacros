@@ -29,7 +29,7 @@ export function TargetsEditor({ targets, onChange }: TargetsEditorProps) {
         <MacroField label="Fat" unit="g" value={targets.fat} accentClassName="bg-fat" onChange={setTarget('fat')} />
       </View>
       {mismatch ? (
-        <Text className="text-xs text-muted">
+        <Text className="font-sans text-xs text-muted">
           Heads up: your protein, carbs and fat add up to {macroCalories} kcal, not {targets.calories} kcal.
         </Text>
       ) : null}

@@ -60,9 +60,9 @@ export function EmailAuthForm({ loading, disabled, onSubmit }: EmailAuthFormProp
         onPress={() => setMode(isSignUp ? 'sign-in' : 'sign-up')}
         className="items-center py-2"
       >
-        <Text className="text-sm text-muted">
+        <Text className="font-sans text-sm text-muted">
           {isSignUp ? 'Already have an account? ' : 'New here? '}
-          <Text className="font-semibold text-ink">{isSignUp ? 'Sign in' : 'Create one'}</Text>
+          <Text className="font-sans-semibold text-ink">{isSignUp ? 'Sign in' : 'Create one'}</Text>
         </Text>
       </Pressable>
     </View>

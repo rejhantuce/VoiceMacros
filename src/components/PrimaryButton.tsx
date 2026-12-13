@@ -1,5 +1,7 @@
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 
+import { colors } from '@/theme/palette';
+
 interface PrimaryButtonProps {
   label: string;
   onPress: () => void;
@@ -20,7 +22,7 @@ export function PrimaryButton({ label, onPress, loading = false, disabled = fals
       onPress={onPress}
       className={`h-14 items-center justify-center rounded-2xl bg-ink active:opacity-80 ${inactive ? 'opacity-60' : ''}`}
     >
-      {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text className="text-base font-semibold text-white">{label}</Text>}
+      {loading ? <ActivityIndicator color={colors.surface} /> : <Text className="text-base font-sans-semibold text-surface">{label}</Text>}
     </Pressable>
   );
 }

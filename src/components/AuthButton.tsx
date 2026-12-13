@@ -1,5 +1,7 @@
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 
+import { colors } from '@/theme/palette';
+
 type AuthButtonVariant = 'primary' | 'outline' | 'dark' | 'danger';
 
 interface AuthButtonProps {
@@ -12,16 +14,16 @@ interface AuthButtonProps {
 
 const containerClass: Record<AuthButtonVariant, string> = {
   primary: 'bg-ink',
-  outline: 'border border-slate-300 bg-surface',
+  outline: 'border border-line bg-surface',
   dark: 'bg-black',
-  danger: 'border border-red-200 bg-surface',
+  danger: 'border border-accent-200 bg-surface',
 };
 
 const labelClass: Record<AuthButtonVariant, string> = {
-  primary: 'text-white',
+  primary: 'text-surface',
   outline: 'text-ink',
-  dark: 'text-white',
-  danger: 'text-red-600',
+  dark: 'text-surface',
+  danger: 'text-accent-700',
 };
 
 export function AuthButton({ label, onPress, variant = 'primary', loading = false, disabled = false }: AuthButtonProps) {
@@ -35,9 +37,9 @@ export function AuthButton({ label, onPress, variant = 'primary', loading = fals
       className={`h-14 flex-row items-center justify-center rounded-2xl px-4 active:opacity-80 ${containerClass[variant]} ${inactive ? 'opacity-60' : ''}`}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'outline' || variant === 'danger' ? '#0F172A' : '#FFFFFF'} />
+        <ActivityIndicator color={variant === 'outline' || variant === 'danger' ? colors.ink : colors.surface} />
       ) : (
-        <Text className={`text-base font-semibold ${labelClass[variant]}`}>{label}</Text>
+        <Text className={`text-base font-sans-semibold ${labelClass[variant]}`}>{label}</Text>
       )}
     </Pressable>
   );

@@ -38,9 +38,9 @@ export default function OnboardingValueScreen() {
       </View>
 
       <View className="px-6 pb-4">
-        <Text className="text-sm font-semibold uppercase tracking-wide text-protein">{slide.eyebrow}</Text>
-        <Text className="mt-2 text-3xl font-bold leading-tight text-ink">{slide.title}</Text>
-        <Text className="mt-3 text-base leading-6 text-muted">{slide.body}</Text>
+        <Text className="text-sm font-sans-semibold uppercase tracking-wide text-protein">{slide.eyebrow}</Text>
+        <Text className="mt-2 text-3xl font-sans-bold leading-tight text-ink">{slide.title}</Text>
+        <Text className="font-sans mt-3 text-base leading-6 text-muted">{slide.body}</Text>
         <View className="mt-8">
           <PrimaryButton label={isLast ? 'Get started' : 'Continue'} onPress={next} />
         </View>

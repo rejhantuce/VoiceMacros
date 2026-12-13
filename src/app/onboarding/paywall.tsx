@@ -28,13 +28,13 @@ export default function OnboardingPaywallScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>
       <ScrollView contentContainerClassName="px-6 pb-4 pt-6">
-        <Text className="text-sm font-semibold uppercase tracking-wide text-protein">VoiceMacros Pro</Text>
-        <Text className="mt-2 text-3xl font-bold leading-tight text-ink">Try {trialDays} days free</Text>
-        <Text className="mt-2 text-base leading-6 text-muted">Log every meal by voice and hit your protein goal without the busywork.</Text>
+        <Text className="text-sm font-sans-semibold uppercase tracking-wide text-protein">VoiceMacros Pro</Text>
+        <Text className="mt-2 text-3xl font-sans-bold leading-tight text-ink">Try {trialDays} days free</Text>
+        <Text className="font-sans mt-2 text-base leading-6 text-muted">Log every meal by voice and hit your protein goal without the busywork.</Text>
 
         {paywall.isMock ? (
-          <View className="mt-4 self-start rounded-full bg-amber-100 px-3 py-1">
-            <Text className="text-xs font-semibold text-amber-800">Test mode: no real charge</Text>
+          <View className="mt-4 self-start rounded-full bg-accent-50 px-3 py-1">
+            <Text className="text-xs font-sans-semibold text-accent-700">Test mode: no real charge</Text>
           </View>
         ) : null}
 
@@ -57,7 +57,7 @@ export default function OnboardingPaywallScreen() {
           )}
         </View>
 
-        {paywall.message ? <Text className="mt-4 text-center text-sm text-calories">{paywall.message}</Text> : null}
+        {paywall.message ? <Text className="font-sans mt-4 text-center text-sm text-calories">{paywall.message}</Text> : null}
       </ScrollView>
 
       <View className="px-6 pb-2 pt-3">
@@ -68,7 +68,7 @@ export default function OnboardingPaywallScreen() {
           disabled={!paywall.selectedPlan || busy}
         />
         {paywall.selectedPlan ? (
-          <Text className="mt-2 text-center text-xs text-muted">
+          <Text className="font-sans mt-2 text-center text-xs text-muted">
             {trialDays} days free, then {paywall.selectedPlan.priceLabel} {paywall.selectedPlan.periodLabel}. Cancel anytime.
           </Text>
         ) : null}

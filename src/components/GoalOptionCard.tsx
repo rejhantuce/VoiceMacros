@@ -18,12 +18,12 @@ export function GoalOptionCard({ title, description, selected, onPress }: GoalOp
       }`}
     >
       <View className="flex-1">
-        <Text className="text-base font-semibold text-ink">{title}</Text>
-        <Text className="text-xs text-muted">{description}</Text>
+        <Text className="text-base font-sans-semibold text-ink">{title}</Text>
+        <Text className="font-sans text-xs text-muted">{description}</Text>
       </View>
       <View
         className={`h-5 w-5 items-center justify-center rounded-full border-2 ${
-          selected ? 'border-protein' : 'border-slate-300'
+          selected ? 'border-protein' : 'border-line'
         }`}
       >
         {selected ? <View className="h-2.5 w-2.5 rounded-full bg-protein" /> : null}

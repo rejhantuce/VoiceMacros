@@ -11,7 +11,7 @@ export function StepDots({ count, activeIndex }: StepDotsProps) {
       {Array.from({ length: count }, (_, index) => (
         <View
           key={index}
-          className={`h-2 rounded-full ${index === activeIndex ? 'w-6 bg-ink' : 'w-2 bg-slate-300'}`}
+          className={`h-2 rounded-full ${index === activeIndex ? 'w-6 bg-ink' : 'w-2 bg-track'}`}
         />
       ))}
     </View>

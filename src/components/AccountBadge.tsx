@@ -17,7 +17,7 @@ export function AccountBadge({ user, onPress }: AccountBadgeProps) {
         onPress={onPress}
         className="rounded-full bg-ink px-4 py-2 active:opacity-80"
       >
-        <Text className="text-sm font-semibold text-white">Sign in</Text>
+        <Text className="text-sm font-sans-semibold text-surface">Sign in</Text>
       </Pressable>
     );
   }
@@ -29,7 +29,7 @@ export function AccountBadge({ user, onPress }: AccountBadgeProps) {
       onPress={onPress}
       className="h-10 w-10 items-center justify-center rounded-full bg-ink active:opacity-80"
     >
-      <Text className="text-base font-bold text-white">{initial}</Text>
+      <Text className="text-base font-sans-bold text-surface">{initial}</Text>
     </Pressable>
   );
 }

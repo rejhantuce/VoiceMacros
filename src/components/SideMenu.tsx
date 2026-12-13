@@ -25,13 +25,13 @@ export function SideMenu({ visible, sections, activeKey, onSelect, onClose }: Si
         <Animated.View entering={SlideInLeft.duration(220)} className="w-4/5 max-w-[340px] bg-surface shadow-lg">
           <SafeAreaView className="flex-1" edges={['top', 'bottom', 'left']}>
             <View className="px-5 pb-4 pt-4">
-              <Text className="text-2xl font-bold text-ink">VoiceMacros</Text>
-              <Text className="mt-0.5 text-sm text-muted">Log fast. Hit your protein.</Text>
+              <Text className="text-2xl font-sans-bold text-ink">VoiceMacros</Text>
+              <Text className="font-sans mt-0.5 text-sm text-muted">Log fast. Hit your protein.</Text>
             </View>
             <ScrollView contentContainerClassName="px-3 pb-6">
               {sections.map((section) => (
                 <View key={section.title} className="mb-4">
-                  <Text className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
+                  <Text className="mb-1 px-3 text-xs font-sans-semibold uppercase tracking-wide text-muted">
                     {section.title}
                   </Text>
                   {section.items.map((item) => (
@@ -49,7 +49,7 @@ export function SideMenu({ visible, sections, activeKey, onSelect, onClose }: Si
             </ScrollView>
           </SafeAreaView>
         </Animated.View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close menu" onPress={onClose} className="flex-1 bg-black/40" />
+        <Pressable accessibilityRole="button" accessibilityLabel="Close menu" onPress={onClose} className="flex-1 bg-ink/40" />
       </View>
     </Modal>
   );

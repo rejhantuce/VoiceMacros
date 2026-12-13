@@ -16,11 +16,11 @@ export function ScreenHeader({ title, subtitle, onBack }: ScreenHeaderProps) {
         onPress={onBack}
         className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-surface active:opacity-70"
       >
-        <Text className="text-xl font-bold text-ink">‹</Text>
+        <Text className="text-xl font-sans-bold text-ink">‹</Text>
       </Pressable>
       <View className="flex-1">
-        <Text className="text-2xl font-bold text-ink">{title}</Text>
-        {subtitle ? <Text className="text-sm text-muted">{subtitle}</Text> : null}
+        <Text className="text-2xl font-sans-bold text-ink">{title}</Text>
+        {subtitle ? <Text className="font-sans text-sm text-muted">{subtitle}</Text> : null}
       </View>
     </View>
   );

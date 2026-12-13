@@ -31,20 +31,20 @@ export default function AccountScreen() {
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerClassName="px-5 pb-10 pt-4" keyboardShouldPersistTaps="handled">
           <View className="mb-6 flex-row items-center justify-between">
-            <Text className="text-2xl font-bold text-ink">Account</Text>
+            <Text className="text-2xl font-sans-bold text-ink">Account</Text>
             <Pressable accessibilityRole="button" onPress={() => router.back()} className="px-2 py-1">
-              <Text className="text-base font-semibold text-muted">Done</Text>
+              <Text className="text-base font-sans-semibold text-muted">Done</Text>
             </Pressable>
           </View>
 
           {account.status === 'signed-in' && account.user ? (
             <View className="gap-3">
               <View className="mb-2 rounded-3xl bg-surface p-5">
-                <Text className="text-sm text-muted">Signed in with {METHOD_LABEL[account.user.method]}</Text>
-                <Text className="mt-1 text-lg font-semibold text-ink" numberOfLines={1}>
+                <Text className="font-sans text-sm text-muted">Signed in with {METHOD_LABEL[account.user.method]}</Text>
+                <Text className="mt-1 text-lg font-sans-semibold text-ink" numberOfLines={1}>
                   {account.user.email ?? 'Your account'}
                 </Text>
-                <Text className="mt-3 text-sm text-muted">
+                <Text className="font-sans mt-3 text-sm text-muted">
                   Your meals, staples and goals are saved to your account. Reinstall the app or switch phones and
                   sign in again to get everything back.
                 </Text>
@@ -66,7 +66,7 @@ export default function AccountScreen() {
             </View>
           ) : (
             <View className="gap-3">
-              <Text className="mb-3 text-base text-muted">
+              <Text className="font-sans mb-3 text-base text-muted">
                 Create a free account to back up your log. If you delete the app, just sign in again and everything
                 comes back.
               </Text>
@@ -88,9 +88,9 @@ export default function AccountScreen() {
               />
 
               <View className="my-3 flex-row items-center">
-                <View className="h-px flex-1 bg-slate-200" />
-                <Text className="mx-3 text-xs font-medium text-muted">OR WITH EMAIL</Text>
-                <View className="h-px flex-1 bg-slate-200" />
+                <View className="h-px flex-1 bg-line" />
+                <Text className="mx-3 text-xs font-sans-medium text-muted">OR WITH EMAIL</Text>
+                <View className="h-px flex-1 bg-line" />
               </View>
 
               <EmailAuthForm
@@ -113,12 +113,12 @@ export default function AccountScreen() {
           )}
 
           {account.status === 'loading' ? (
-            <Text className="mt-4 text-center text-sm text-muted">Syncing your data…</Text>
+            <Text className="font-sans mt-4 text-center text-sm text-muted">Syncing your data…</Text>
           ) : null}
-          {error ? <Text className="mt-4 text-center text-sm font-medium text-red-600">{error}</Text> : null}
-          {notice ? <Text className="mt-4 text-center text-sm font-medium text-ink">{notice}</Text> : null}
+          {error ? <Text className="mt-4 text-center text-sm font-sans-medium text-accent-700">{error}</Text> : null}
+          {notice ? <Text className="mt-4 text-center text-sm font-sans-medium text-ink">{notice}</Text> : null}
           {env.isMockMode ? (
-            <Text className="mt-6 text-center text-xs text-muted">
+            <Text className="font-sans mt-6 text-center text-xs text-muted">
               Demo mode: sign-in is simulated and data stays on this device until Supabase is connected.
             </Text>
           ) : null}

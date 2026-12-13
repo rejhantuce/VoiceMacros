@@ -44,7 +44,7 @@ export default function SavedMealsScreen() {
                 onLongPress={() => confirmRemove(staple)}
               />
             ))}
-            <Text className="mt-2 text-center text-xs text-muted">Long-press a meal to remove it.</Text>
+            <Text className="font-sans mt-2 text-center text-xs text-muted">Long-press a meal to remove it.</Text>
           </View>
         )}
       </ScrollView>

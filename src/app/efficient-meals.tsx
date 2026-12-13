@@ -33,7 +33,7 @@ export default function EfficientMealsScreen() {
                 onLog={() => relog(meal)}
               />
             ))}
-            <Text className="mt-2 text-center text-xs text-muted">
+            <Text className="font-sans mt-2 text-center text-xs text-muted">
               Ranked from your saved and logged meals, using the macros you confirmed.
             </Text>
           </View>

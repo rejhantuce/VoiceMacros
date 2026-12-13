@@ -46,7 +46,7 @@ export default function GoalsScreen() {
         <ScrollView contentContainerClassName="px-5 pb-8 pt-4" keyboardShouldPersistTaps="handled">
           <ScreenHeader title="Goals & targets" subtitle="What are you training for?" onBack={goBack} />
 
-          <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Your goal</Text>
+          <Text className="mb-2 text-xs font-sans-semibold uppercase tracking-wide text-muted">Your goal</Text>
           <View accessibilityRole="radiogroup" className="gap-2">
             {GOAL_OPTIONS.map((option) => (
               <GoalOptionCard
@@ -59,25 +59,25 @@ export default function GoalsScreen() {
             ))}
           </View>
 
-          <Text className="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-muted">Body weight</Text>
+          <Text className="mb-2 mt-6 text-xs font-sans-semibold uppercase tracking-wide text-muted">Body weight</Text>
           <View className="flex-row rounded-3xl bg-surface p-3">
             <MacroField label="Weight" unit="kg" value={form.weightKg} accentClassName="bg-ink" onChange={setWeight} />
           </View>
           {!weightValid ? (
-            <Text className="mt-1 text-xs text-calories">
+            <Text className="font-sans mt-1 text-xs text-calories">
               Enter a weight between {MIN_WEIGHT_KG} and {MAX_WEIGHT_KG} kg.
             </Text>
           ) : null}
 
           <View className="mb-2 mt-6 flex-row items-end justify-between">
-            <Text className="text-xs font-semibold uppercase tracking-wide text-muted">Daily targets</Text>
+            <Text className="text-xs font-sans-semibold uppercase tracking-wide text-muted">Daily targets</Text>
             <Pressable
               accessibilityRole="button"
               disabled={!weightValid}
               onPress={() => setForm((current) => ({ ...current, targets: suggestTargets(current.goal, current.weightKg) }))}
               className="active:opacity-60"
             >
-              <Text className={`text-xs font-semibold ${weightValid ? 'text-protein' : 'text-slate-300'}`}>
+              <Text className={`text-xs font-sans-semibold ${weightValid ? 'text-protein' : 'text-muted'}`}>
                 Reset to suggested
               </Text>
             </Pressable>
@@ -85,7 +85,7 @@ export default function GoalsScreen() {
           <View className="rounded-3xl bg-surface p-3">
             <TargetsEditor targets={form.targets} onChange={(targets) => setForm((current) => ({ ...current, targets }))} />
           </View>
-          <Text className="mt-2 text-xs text-muted">
+          <Text className="font-sans mt-2 text-xs text-muted">
             Suggested from your goal and weight. Tap any number to set your own.
           </Text>
 
@@ -93,9 +93,9 @@ export default function GoalsScreen() {
             accessibilityRole="button"
             disabled={!canSave}
             onPress={save}
-            className={`mt-6 items-center rounded-2xl py-4 ${canSave ? 'bg-protein active:opacity-80' : 'bg-slate-300'}`}
+            className={`mt-6 items-center rounded-2xl py-4 ${canSave ? 'bg-protein active:opacity-80' : 'bg-track'}`}
           >
-            <Text className="text-base font-bold text-white">Save goals</Text>
+            <Text className="text-base font-sans-bold text-surface">Save goals</Text>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
